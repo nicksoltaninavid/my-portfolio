@@ -9,6 +9,7 @@ import { About } from './components/sections/About'
 import { Contact } from './components/sections/Contact'
 import { Projects } from './components/sections/Projects'
 import { Skills } from './components/sections/Skills'
+import { useLang } from './i18n/LanguageContext'
 import type { TabId } from './data/profile'
 
 type Phase = 'boot' | 'reveal' | 'ready'
@@ -27,6 +28,7 @@ function Panel({ id, children }: { id: TabId; children: ReactNode }) {
 }
 
 export default function App() {
+  const { lang } = useLang()
   const [progress, setProgress] = useState(0)
   const [phase, setPhase] = useState<Phase>('boot')
   const [active, setActive] = useState<TabId>('about')
@@ -57,7 +59,7 @@ export default function App() {
       {phase !== 'ready' && <LoadingScreen progress={progress} fading={phase === 'reveal'} />}
 
       {phase !== 'boot' && (
-        <div className="app-in mx-auto max-w-[800px] px-6 max-sm:px-[18px]">
+        <div key={lang} className="app-in mx-auto max-w-200 px-6 max-sm:px-[18px]">
           <Header />
           <Tabs active={active} onChange={setActive} />
           <Marquee />

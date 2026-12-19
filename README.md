@@ -2,7 +2,7 @@
 
 پورتفولیوی شخصی من به‌عنوان یک **توسعه‌دهنده فرانت‌اند جونیور**، با تمرکز بر طراحی و توسعه رابط‌های کاربری مدرن، ریسپانسیو و کاربردی.
 
-🔗 **دموی زنده:**  [https://my-portfolio-nicksoltaninavid1.vercel.app/]
+🔗 **دموی زنده:**  [https://my-portfolio-nicksoltaninavid1.vercel.app/?v=2]
 
 ## ✨ ویژگی‌ها
 

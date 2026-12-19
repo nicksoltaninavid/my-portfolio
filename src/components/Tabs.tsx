@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef } from 'react'
 import type { KeyboardEvent } from 'react'
 import { TABS } from '../data/profile'
 import type { TabId } from '../data/profile'
+import { useLang } from '../i18n/LanguageContext'
 import { cx } from '../utils'
 
 interface TabsProps {
@@ -10,6 +11,7 @@ interface TabsProps {
 }
 
 export function Tabs({ active, onChange }: TabsProps) {
+  const { lang } = useLang()
   const btnRefs = useRef<Partial<Record<TabId, HTMLButtonElement | null>>>({})
   const indicatorRef = useRef<HTMLSpanElement>(null)
 
@@ -25,6 +27,10 @@ export function Tabs({ active, onChange }: TabsProps) {
   useEffect(() => {
     moveIndicator(active)
   }, [active, moveIndicator])
+
+  useEffect(() => {
+    moveIndicator(active)
+  }, [lang, active, moveIndicator])
 
   useEffect(() => {
     const onResize = () => moveIndicator(active)
@@ -49,7 +55,11 @@ export function Tabs({ active, onChange }: TabsProps) {
 
   return (
     <div className="sticky top-0 z-50 -mx-6 mt-7 border-b border-line bg-cream/90 px-6 backdrop-blur-md">
-      <nav role="tablist" aria-label="بخش‌های سایت" className="no-scrollbar relative flex overflow-x-auto">
+      <nav
+        role="tablist"
+        aria-label={lang === 'fa' ? 'بخش‌های سایت' : 'Site sections'}
+        className="no-scrollbar relative flex overflow-x-auto"
+      >
         {TABS.map((tab, i) => (
           <button
             key={tab.id}
@@ -67,7 +77,7 @@ export function Tabs({ active, onChange }: TabsProps) {
               active === tab.id ? 'font-bold text-ink' : 'text-mute hover:text-ink',
             )}
           >
-            {tab.label}
+            {tab.label[lang]}
           </button>
         ))}
         <span

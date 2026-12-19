@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
+import { useLang } from '../i18n/LanguageContext'
+import { translations } from '../i18n/translations'
 
 export function useGreeting(): string {
-  const [greeting, setGreeting] = useState('سلام')
+  const { lang } = useLang()
+  const [greeting, setGreeting] = useState<string>(translations[lang].greetingPlain)
 
   useEffect(() => {
     try {
@@ -13,16 +16,24 @@ export function useGreeting(): string {
         }).format(new Date()),
         10,
       )
-      const g =
-        hour >= 5 && hour < 12 ? 'صبح بخیر'
-        : hour >= 12 && hour < 14 ? 'ظهر بخیر'
-        : hour >= 14 && hour < 19 ? 'عصر بخیر'
-        : 'شب بخیر'
+      let g: string
+      if (lang === 'fa') {
+        g =
+          hour >= 5 && hour < 12 ? 'صبح بخیر'
+          : hour >= 12 && hour < 14 ? 'ظهر بخیر'
+          : hour >= 14 && hour < 19 ? 'عصر بخیر'
+          : 'شب بخیر'
+      } else {
+        g =
+          hour >= 5 && hour < 12 ? 'Good morning'
+          : hour >= 12 && hour < 17 ? 'Good afternoon'
+          : 'Good evening'
+      }
       setGreeting(g)
     } catch {
-      /* مقدار پیش‌فرض */
+      setGreeting(translations[lang].greetingPlain)
     }
-  }, [])
+  }, [lang])
 
   return greeting
 }

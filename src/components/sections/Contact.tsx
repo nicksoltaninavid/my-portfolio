@@ -1,10 +1,13 @@
 import { useState } from 'react'
 import { GITHUB_LABEL, LINKEDIN_LABEL, PROFILE } from '../../data/profile'
+import { useLang } from '../../i18n/LanguageContext'
+import { translations } from '../../i18n/translations'
 import { cx } from '../../utils'
 import { Reveal } from '../Reveal'
 
-function CopyButton({ text }: { text: string }) {
+function CopyButton({ text, lang }: { text: string; lang: 'en' | 'fa' }) {
   const [copied, setCopied] = useState(false)
+  const t = translations[lang].contact
 
   const handleCopy = async () => {
     try {
@@ -32,17 +35,21 @@ function CopyButton({ text }: { text: string }) {
           : 'border-line2 text-mute hover:border-terra hover:text-terra',
       )}
     >
-      {copied ? 'کپی شد ✓' : 'کپی'}
+      {copied ? t.copied : t.copy}
     </button>
   )
 }
 
 export function Contact() {
+  const { lang } = useLang()
+  const t = translations[lang].contact
+  const arrow = lang === 'fa' ? '←' : '→'
+
   return (
     <>
       <Reveal>
         <div className="flex items-center gap-4 border-b border-line px-1.5 py-4 transition-colors hover:bg-surface">
-          <span className="w-16 shrink-0 text-[13px] text-mute sm:w-20">ایمیل</span>
+          <span className="w-16 shrink-0 text-[13px] text-mute sm:w-20">{t.email}</span>
           <a
             href={`mailto:${PROFILE.email}`}
             dir="ltr"
@@ -50,46 +57,60 @@ export function Contact() {
           >
             {PROFILE.email}
           </a>
-          <CopyButton text={PROFILE.email} />
+          <CopyButton text={PROFILE.email} lang={lang} />
         </div>
       </Reveal>
 
-      <Reveal delay={0.08}>
+      <Reveal delay={0.06}>
+        <div className="flex items-center gap-4 border-b border-line px-1.5 py-4 transition-colors hover:bg-surface">
+          <span className="w-16 shrink-0 text-[13px] text-mute sm:w-20">{t.phone}</span>
+          <a
+            href={`tel:${PROFILE.phone.replace(/\s/g, '')}`}
+            dir="ltr"
+            className="font-mono text-sm text-terra underline-offset-4 hover:underline"
+          >
+            {PROFILE.phone}
+          </a>
+          <CopyButton text={PROFILE.phone} lang={lang} />
+        </div>
+      </Reveal>
+
+      <Reveal delay={0.12}>
         <a
           href={PROFILE.github}
           target="_blank"
           rel="noopener noreferrer"
           className="group flex items-center gap-4 border-b border-line px-1.5 py-4 transition-all hover:bg-surface hover:px-3"
         >
-          <span className="w-16 shrink-0 text-[13px] text-mute sm:w-20">گیت‌هاب</span>
+          <span className="w-16 shrink-0 text-[13px] text-mute sm:w-20">{t.github}</span>
           <span dir="ltr" className="break-all font-mono text-sm text-terra">
             {GITHUB_LABEL}
           </span>
           <span className="ms-auto text-line2 transition-all duration-200 group-hover:-translate-x-1 group-hover:text-terra">
-            ←
+            {arrow}
           </span>
         </a>
       </Reveal>
 
-      <Reveal delay={0.16}>
+      <Reveal delay={0.18}>
         <a
           href={PROFILE.linkedin}
           target="_blank"
           rel="noopener noreferrer"
           className="group flex items-center gap-4 border-b border-line px-1.5 py-4 transition-all hover:bg-surface hover:px-3"
         >
-          <span className="w-16 shrink-0 text-[13px] text-mute sm:w-20">لینکدین</span>
+          <span className="w-16 shrink-0 text-[13px] text-mute sm:w-20">{t.linkedin}</span>
           <span dir="ltr" className="break-all font-mono text-sm text-terra">
             {LINKEDIN_LABEL}
           </span>
           <span className="ms-auto text-line2 transition-all duration-200 group-hover:-translate-x-1 group-hover:text-terra">
-            ←
+            {arrow}
           </span>
         </a>
       </Reveal>
 
       <Reveal delay={0.24}>
-        <p className="mt-5 text-[13.5px] text-mute">معمولاً ظرف ۲۴ ساعت پاسخ می‌دهم.</p>
+        <p className="mt-5 text-[13.5px] text-mute">{translations[lang].contact.replyNote}</p>
       </Reveal>
     </>
   )

@@ -11,10 +11,18 @@
   --color-terra:      #C9431A;
   --color-terra-soft: #F8E8E0;
 
+  /* فارسی (پیش‌فرض فونت‌ها) — انگلیسی در پایین فایل override می‌شود */
   --font-display: "Markazi Text", serif;
   --font-body: "Vazirmatn", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 }
+
+/* زبان انگلیسی: فونت‌های لاتین (Sora برای تیترها — هماهنگ با رزومه) */
+html[lang="en"] {
+  --font-display: "Sora", "Inter", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+html[lang="en"] body { line-height: 1.75; }
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -29,8 +37,12 @@
 
   .arrow-link { @apply inline-flex items-center gap-1 text-[13.5px] font-medium text-terra no-underline; }
   .arrow-link .arr { @apply transition-transform duration-200; }
-  .arrow-link:hover .arr { @apply -translate-x-0.5 -translate-y-0.5; }
+  .arrow-link:hover .arr { @apply -translate-y-0.5; }
   .arrow-link:hover { @apply underline underline-offset-4; }
+
+  /* جهت حرکت فلش‌ها بر اساس جهت زبان */
+  [dir="ltr"] .arrow-link:hover .arr { transform: translate(2px, -2px); }
+  [dir="rtl"] .arrow-link:hover .arr { transform: translate(-2px, -2px); }
 
   .skill-row { @apply flex items-center gap-2.5 border-b border-line py-2 text-[14.5px] transition-colors; }
   .skill-row:hover { @apply text-ink; }
